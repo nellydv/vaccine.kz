@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VaccineInfo KZ — Портал о вакцинации</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* Исправленный аккордеон: полная скрытость */
+        .accordion-content { 
+            max-height: 0; 
+            overflow: hidden; 
+            transition: all 0.3s ease-in-out; 
+            opacity: 0;
+        }
+        .accordion-item.active .accordion-content { 
+            max-height: 1000px; /* Достаточно для любого текста */
+            opacity: 1;
+            padding-bottom: 1.25rem;
+        }
+        .accordion-item.active i { transform: rotate(180deg); }
+        html { scroll-behavior: smooth; }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans">
+
+    <nav class="bg-blue-700 text-white p-4 sticky top-0 z-50 shadow-lg">
+        <div class="container mx-auto flex justify-between items-center">
+            <h1 class="text-2xl font-bold tracking-tighter">VACCINE<span class="text-blue-300">.KZ</span></h1>
+            <div class="hidden md:flex space-x-6 font-medium">
+                <a href="#main" class="hover:text-blue-200 transition">Главная</a>
+                <a href="#calculator" class="hover:text-blue-200 transition">Калькулятор</a>
+                <a href="#info" class="hover:text-blue-200 transition">Вакцины</a>
+                <a href="#myths" class="hover:text-blue-200 transition">Мифы</a>
+                <a href="#faq" class="hover:text-blue-200 transition">Вопросы</a>
+            </div>
+            <div class="flex space-x-2 text-sm border-l pl-4 border-blue-500 ml-4">
+                <a href="index.html" class="font-bold text-white underline">RU</a>
+                <span class="text-blue-400">|</span>
+                <a href="index_kz.html" class="opacity-70 hover:opacity-100 transition text-white">KZ</a>
+            </div>
+        </div>
+    </nav>
+
+    <header id="main" class="py-24 bg-gradient-to-r from-blue-600 to-blue-800 text-white">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-5xl font-extrabold mb-6">Защитите будущее своего ребенка</h2>
+            <p class="text-xl mb-8 opacity-90 max-w-3xl mx-auto">Полный справочник по Национальному календарю прививок Республики Казахстан. Проверенная информация и удобный расчет графика.</p>
+            <a href="#calculator" class="bg-white text-blue-700 px-8 py-3 rounded-full font-bold shadow-lg hover:bg-blue-50 transition">Рассчитать график</a>
+        </div>
+    </header>
+
+    <section id="calculator" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="max-w-4xl mx-auto bg-gray-50 rounded-3xl p-8 shadow-inner border border-gray-100">
+                <h3 class="text-3xl font-bold text-center mb-8 text-blue-900">Интерактивный календарь</h3>
+                <div class="flex flex-col md:flex-row gap-4 mb-8">
+                    <input type="number" id="ageInput" placeholder="Возраст в месяцах (напр. 2)" class="flex-grow p-4 border-2 border-blue-100 rounded-xl focus:border-blue-500 outline-none text-lg">
+                    <button onclick="calculateVaccines()" class="bg-blue-600 text-white px-10 py-4 rounded-xl font-bold hover:bg-blue-700 transition shadow-md">Показать список</button>
+                </div>
+                <div id="result" class="bg-white p-6 rounded-xl border border-blue-50 min-h-[100px] flex items-center justify-center text-gray-400 italic">
+                    Результаты появятся здесь...
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="info" class="py-20 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <h3 class="text-4xl font-bold text-center mb-4 text-blue-900">Все прививки по календарю РК</h3>
+            <p class="text-center text-gray-600 mb-12">Узнайте, от чего защищает каждая вакцина и чем опасен отказ.</p>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 text-sm">
+                <div class="bg-white p-6 rounded-2xl shadow-sm border-t-4 border-blue-500">
+                    <h4 class="text-xl font-bold mb-3 text-blue-700">БЦЖ</h4>
+                    <p class="mb-4"><strong>От чего:</strong> Туберкулез. Защищает от смертельных форм (туберкулезный менингит).</p>
+                    <div class="bg-red-50 p-3 rounded-lg text-red-700">
+                        <strong>Риск отказа:</strong> Инвалидность или смерть ребенка при контакте с инфекцией, которая очень распространена.
+                    </div>
+                </div>
+
+                <div class="bg-white p-6 rounded-2xl shadow-sm border-t-4 border-blue-400">
+                    <h4 class="text-xl font-bold mb-3 text-blue-700">ВГВ (Гепатит В)</h4>
+                    <p class="mb-4"><strong>От чего:</strong> Вирусный гепатит В — тяжелое поражение печени.</p>
+                    <div class="bg-red-50 p-3 rounded-lg text-red-700">
+                        <strong>Риск отказа:</strong> Риск перехода в хроническую форму (90% у младенцев), что ведет к циррозу и раку печени.
+                    </div>
+                </div>
+
+                <div class="bg-white p-6 rounded-2xl shadow-sm border-t-4 border-blue-500">
+                    <h4 class="text-xl font-bold mb-3 text-blue-700">АКДС / АбКДС</h4>
+                    <p class="mb-4"><strong>От чего:</strong> Дифтерия, Коклюш, Столбняк. Три опаснейших инфекции сразу.</p>
+                    <div class="bg-red-50 p-3 rounded-lg text-red-700">
+                        <strong>Риск отказа:</strong> Удушье при дифтерии, мучительный кашель при коклюше, смертельные судороги при столбняке.
+                    </div>
+                </div>
+
+                <div class="bg-white p-6 rounded-2xl shadow-sm border-t-4 border-blue-400">
+                    <h4 class="text-xl font-bold mb-3 text-blue-700">Полиомиелит (ИПВ)</h4>
+                    <p class="mb-4"><strong>От чего:</strong> Вирус полиомиелита, поражающий нервную систему.</p>
+                    <div class="bg-red-50 p-3 rounded-lg text-red-700">
+                        <strong>Риск отказа:</strong> Необратимый паралич (чаще всего ног) на всю оставшуюся жизнь.
+                    </div>
+                </div>
+
+                <div class="bg-white p-6 rounded-2xl shadow-sm border-t-4 border-blue-500">
+                    <h4 class="text-xl font-bold mb-3 text-blue-700">Пневмококковая инфекция</h4>
+                    <p class="mb-4"><strong>От чего:</strong> Пневмония, гнойный отит и менингит.</p>
+                    <div class="bg-red-50 p-3 rounded-lg text-red-700">
+                        <strong>Риск отказа:</strong> Частые отиты с потерей слуха, тяжелые воспаления легких.
+                    </div>
+                </div>
+
+                <div class="bg-white p-6 rounded-2xl shadow-sm border-t-4 border-blue-400">
+                    <h4 class="text-xl font-bold mb-3 text-blue-700">ККП</h4>
+                    <p class="mb-4"><strong>От чего:</strong> Корь, Краснуха, Паротит (свинка).</p>
+                    <div class="bg-red-50 p-3 rounded-lg text-red-700">
+                        <strong>Риск отказа:</strong> Энцефалит (поражение мозга) при кори, бесплодие у мальчиков при паротите.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="myths" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <h3 class="text-3xl font-bold text-center mb-12">Мифы и реальность</h3>
+            <div class="max-w-5xl mx-auto space-y-6">
+                <div class="grid md:grid-cols-2 gap-4">
+                    <div class="bg-red-50 p-6 rounded-xl border-l-8 border-red-500">
+                        <p class="font-bold text-red-700 uppercase text-xs mb-2 italic">Миф:</p>
+                        <p>Вакцины вызывают аутизм.</p>
+                    </div>
+                    <div class="bg-green-50 p-6 rounded-xl border-l-8 border-green-500">
+                        <p class="font-bold text-green-700 uppercase text-xs mb-2 italic">Правда:</p>
+                        <p>Сотни международных исследований доказали отсутствие связи. Статья, запустившая этот миф, была признана ложной.</p>
+                    </div>
+                </div>
+                <div class="grid md:grid-cols-2 gap-4">
+                    <div class="bg-red-50 p-6 rounded-xl border-l-8 border-red-500">
+                        <p class="font-bold text-red-700 uppercase text-xs mb-2 italic">Миф:</p>
+                        <p>Лучше переболеть «естественным» путем.</p>
+                    </div>
+                    <div class="bg-green-50 p-6 rounded-xl border-l-8 border-green-500">
+                        <p class="font-bold text-green-700 uppercase text-xs mb-2 italic">Правда:</p>
+                        <p>«Цена» иммунитета после болезни — риск смерти или инвалидности. Вакцина дает иммунитет без самой болезни.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="faq" class="py-20 bg-gray-50 text-sm">
+        <div class="container mx-auto px-4 max-w-3xl">
+            <h3 class="text-3xl font-bold text-center mb-10 text-blue-900">Частые вопросы</h3>
+            <div class="space-y-3">
+                <div class="accordion-item bg-white border rounded-xl overflow-hidden shadow-sm transition">
+                    <button class="w-full flex justify-between items-center p-5 font-bold text-left outline-none" onclick="toggleAccordion(this)">
+                        <span>Можно ли делать несколько прививок в один день?</span>
+                        <i class="fas fa-chevron-down text-blue-600 transition-transform"></i>
+                    </button>
+                    <div class="accordion-content px-5">
+                        <p class="text-gray-600 leading-relaxed">Да, современная медицина это допускает. Иммунная система человека ежедневно сталкивается с тысячами антигенов. Несколько вакцин одновременно не «перегружают» иммунитет, но позволяют быстрее защитить ребенка.</p>
+                    </div>
+                </div>
+
+                <div class="accordion-item bg-white border rounded-xl shadow-sm transition">
+                    <button class="w-full flex justify-between items-center p-5 font-bold text-left outline-none" onclick="toggleAccordion(this)">
+                        <span>Что делать, если мы пропустили график?</span>
+                        <i class="fas fa-chevron-down text-blue-600 transition-transform"></i>
+                    </button>
+                    <div class="accordion-content px-5">
+                        <p class="text-gray-600 leading-relaxed">Начинать заново не нужно. Обратитесь к педиатру для составления «догоняющего» индивидуального графика. Все ранее сделанные дозы сохраняют свою силу.</p>
+                    </div>
+                </div>
+
+                <div class="accordion-item bg-white border rounded-xl shadow-sm transition">
+                    <button class="w-full flex justify-between items-center p-5 font-bold text-left outline-none" onclick="toggleAccordion(this)">
+                        <span>Какие побочные эффекты считаются нормой?</span>
+                        <i class="fas fa-chevron-down text-blue-600 transition-transform"></i>
+                    </button>
+                    <div class="accordion-content px-5">
+                        <p class="text-gray-600 leading-relaxed">Покраснение в месте укола, небольшое уплотнение или временное повышение температуры до 38.5°C — это нормальная реакция, говорящая о том, что организм вырабатывает защиту.</p>
+                    </div>
+                </div>
+
+                <div class="accordion-item bg-white border rounded-xl shadow-sm transition">
+                    <button class="w-full flex justify-between items-center p-5 font-bold text-left outline-none" onclick="toggleAccordion(this)">
+                        <span>Где можно получить прививку в Казахстане?</span>
+                        <i class="fas fa-chevron-down text-blue-600 transition-transform"></i>
+                    </button>
+                    <div class="accordion-content px-5">
+                        <p class="text-gray-600 leading-relaxed">Бесплатные плановые прививки проводятся в государственных поликлиниках по месту прикрепления. Также вакцинацию проводят лицензированные частные медцентры на платной основе.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-blue-900 text-white py-12 text-center">
+        <p class="mb-2 opacity-80">Информационный проект «Здоровый Казахстан» &copy; 2026</p>
+        <p class="text-xs opacity-50 px-4">Внимание: информация носит справочный характер. Перед вакцинацией обязательна консультация врача.</p>
+    </footer>
+
+    <script>
+        const schedule = [
+    { age: 0, vax: ["БЦЖ-1 (туберкулез)", "ВГВ-1 (гепатит В)"] },
+    { age: 2, vax: ["АбКДС-1 (коклюш, дифтерия, столбняк)", "Хиб-1", "ИПВ-1 (полиомиелит)", "Пневмококк-1", "ВГВ-2"] },
+    { age: 3, vax: ["АбКДС-2", "Хиб-2", "ИПВ-2"] },
+    { age: 4, vax: ["АбКДС-3", "Хиб-3", "ИПВ-3", "Пневмококк-2"] },
+    { age: 12, vax: ["ККП-1 (корь, краснуха, паротит)", "Пневмококк-3"] },
+    { age: 18, vax: ["АбКДС-4", "ИПВ-4", "Хиб-4"] },
+    { age: 72, vax: ["АбКДС (ревакцинация в 6 лет)", "ККП-2"] }
+];
+
+function calculateVaccines() {
+    const age = parseInt(document.getElementById('ageInput').value);
+    const resultDiv = document.getElementById('result');
+    
+    if (isNaN(age) || age < 0) {
+        resultDiv.innerHTML = "<p class='text-red-500'>Укажите корректный возраст в месяцах.</p>";
+        return;
+    }
+
+    // 1. Ищем, что нужно именно сейчас (точное совпадение возраста)
+    const exactMatch = schedule.find(s => s.age === age);
+    
+    // 2. Ищем, что уже должно быть (прошлые)
+    const pastVax = schedule.filter(s => s.age < age);
+    
+    // 3. Ищем, что будет следующим
+    const nextVax = schedule.find(s => s.age > age);
+
+    let html = `<div class='w-full text-left space-y-6'>`;
+
+    // Блок: Сейчас
+    if (exactMatch) {
+        html += `
+            <div class="bg-green-50 border-l-4 border-green-500 p-4">
+                <h4 class="font-bold text-green-800 text-lg mb-2 italic underline">Срок подошел! В ${age} мес. необходимо:</h4>
+                <ul class="list-disc pl-5 text-green-700 font-semibold">
+                    ${exactMatch.vax.map(v => `<li>${v}</li>`).join('')}
+                </ul>
+            </div>`;
+    } else {
+        html += `<p class="text-gray-500 italic">В ${age} мес. плановых новых прививок по календарю нет.</p>`;
+    }
+
+    // Блок: Что уже должно быть в медкарте
+    if (pastVax.length > 0) {
+        html += `
+            <div>
+                <h5 class="font-bold text-blue-900 mb-2">Уже должны быть получены:</h5>
+                <div class="flex flex-wrap gap-2">
+                    ${pastVax.flatMap(item => item.vax).map(v => 
+                        `<span class="bg-gray-100 text-gray-600 px-2 py-1 rounded text-[11px] border border-gray-200">${v}</span>`
+                    ).join('')}
+                </div>
+            </div>`;
+    }
+
+    // Блок: Будущее
+    if (nextVax) {
+        html += `
+            <div class="bg-blue-50 p-4 rounded-lg border border-blue-100">
+                <p class="text-blue-800 text-sm">
+                    <strong>Следующий этап:</strong> в <b>${nextVax.age} месяцев</b>. 
+                    Нужно будет поставить: ${nextVax.vax.join(', ')}.
+                </p>
+            </div>`;
+    } else {
+        html += `<p class="text-xs text-orange-600 font-medium">Поздравляем! Основной этап ранней вакцинации завершен. Следующие ревакцинации — по школьному графику.</p>`;
+    }
+
+    html += `</div>`;
+    resultDiv.innerHTML = html;
+}
+
+// Функцию аккордеона оставь как была ниже
+function toggleAccordion(btn) {
+    const item = btn.closest('.accordion-item');
+    const isActive = item.classList.contains('active');
+    document.querySelectorAll('.accordion-item').forEach(el => el.classList.remove('active'));
+    if (!isActive) item.classList.add('active');
+}
+    </script>
+</body>
+</html>
